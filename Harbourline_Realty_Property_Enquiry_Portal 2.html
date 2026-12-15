@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbourline Realty | Coastal &amp; Urban Residential Advisory</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F233C',
+              light: '#1B3658',
+              dark: '#091626'
+            },
+            brass: {
+              DEFAULT: '#B88A44',
+              light: '#D1A766',
+              dark: '#966E31'
+            },
+            sand: {
+              DEFAULT: '#F9F7F3',
+              warm: '#F2EDE4',
+              border: '#E5DEC9'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-sand text-navy font-sans antialiased selection:bg-brass/20 selection:text-navy">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Mark -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-navy flex items-center justify-center text-brass shadow-sm group-hover:bg-navy-light transition-colors">
+            <!-- Custom Architectural Harbourline SVG Mark -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 9.5V19h13V9.5" />
+              <path d="M9.5 19v-5.5h5V19" />
+              <path d="M2 21.5c2.5-1 5-1 7.5 0s5 1 7.5 0 3.5-1 5 0" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-semibold tracking-tight text-navy block leading-none">Harbourline</span>
+            <span class="text-[10px] uppercase tracking-[0.26em] text-brass font-semibold block mt-1">Realty</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-navy/80">
+          <a href="#listings" class="hover:text-brass transition-colors py-2">Featured Listings</a>
+          <a href="#enquiry-section" class="hover:text-brass transition-colors py-2">Book a Viewing / Enquiry</a>
+          <a href="#agents" class="hover:text-brass transition-colors py-2">Our Agents</a>
+        </nav>
+
+        <!-- Primary Action & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#enquiry-section" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy-light transition-all shadow-sm">
+            Enquire Now
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-sand-border text-navy hover:bg-sand-warm transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-sand-border space-y-1">
+        <a href="#listings" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-sand-warm">Featured Listings</a>
+        <a href="#enquiry-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-sand-warm">Book a Viewing / Enquiry</a>
+        <a href="#agents" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-sand-warm">Our Agents</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-navy text-white">
+    <!-- Subtle Architectural Texture Overlay -->
+    <div class="absolute inset-0 opacity-25">
+      <img
+        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80"
+        alt="Coastal architectural residence overlooking the harbour"
+        onerror="this.onerror=null;this.src='https://placehold.co/1800x900/0F233C/B88A44?text=Harbourline+Realty';"
+        class="w-full h-full object-cover"
+      />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/60"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-brass-light text-xs font-medium tracking-wider uppercase mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+          Personalised Property Advisory
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-white">
+          Thoughtful representation along the coast &amp; harbour.
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-white/80 leading-relaxed font-light">
+          Whether you are acquiring a waterfront home, leasing an executive residence, or preparing to sell, a dedicated Harbourline specialist will review your brief and reply personally.
+        </p>
+        <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a href="#enquiry-section" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-brass text-white font-medium text-sm hover:bg-brass-dark transition-all shadow-md">
+            <span>Enquire Now</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="#listings" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white/10 text-white border border-white/20 font-medium text-sm hover:bg-white/15 transition-all">
+            Explore Featured Listings
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings Showcase Grid -->
+  <section id="listings" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-[0.22em] text-brass font-semibold">Curated Portfolio</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy mt-2">Current Residences &amp; Rentals</h2>
+      </div>
+      <p class="text-sm text-navy/70 max-w-md leading-relaxed">
+        Select any listing below to pre-fill its listing ID, address, and area in our enquiry form, or filter by neighbourhood and property category.
+      </p>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-sand-border shadow-sm">
+      <div id="listing-type-filters" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-filter-type="All" class="filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition-colors">
+          All (12)
+        </button>
+        <button type="button" data-filter-type="House" class="filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-navy hover:bg-sand-warm transition-colors">
+          Houses
+        </button>
+        <button type="button" data-filter-type="Condo" class="filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-navy hover:bg-sand-warm transition-colors">
+          Condos
+        </button>
+        <button type="button" data-filter-type="Townhouse" class="filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-navy hover:bg-sand-warm transition-colors">
+          Townhouses
+        </button>
+        <button type="button" data-filter-type="Rental" class="filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-navy hover:bg-sand-warm transition-colors">
+          Rentals
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="filter-area-select" class="text-xs font-semibold uppercase tracking-wider text-navy/70">Area:</label>
+        <select id="filter-area-select" class="px-3.5 py-1.5 rounded-xl bg-sand/60 border border-sand-border text-xs font-medium text-navy focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass">
+          <option value="All">All Areas</option>
+          <option value="Old Town">Old Town</option>
+          <option value="Harbour District">Harbour District</option>
+          <option value="Northshore">Northshore</option>
+          <option value="Eastside">Eastside</option>
+          <option value="Hillcrest">Hillcrest</option>
+          <option value="Westgate">Westgate</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically via JavaScript for clean state management -->
+    </div>
+  </section>
+
+  <!-- Enquiry Form & n8n Connection Section -->
+  <section id="enquiry-section" class="py-16 sm:py-24 bg-sand-warm/70 border-t border-sand-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.22em] text-brass font-semibold">Direct Advisory Desk</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy mt-2">Harbourline Realty Enquiry</h2>
+        <p class="mt-3 text-sm sm:text-base text-navy/75 leading-relaxed">
+          Tell us what you are looking for and an agent will reply personally. The more you share, the faster we can help.
+        </p>
+      </div>
+
+      <!-- Collapsible n8n Webhook Connection Settings Bar -->
+      <div class="mb-6 rounded-xl bg-white border border-sand-border shadow-sm overflow-hidden">
+        <button
+          id="toggle-webhook-settings"
+          type="button"
+          class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-sand/60 transition-colors"
+        >
+          <div class="flex items-center gap-2.5">
+            <span id="connection-status-dot" class="w-2.5 h-2.5 rounded-full bg-brass"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-navy">n8n Webhook Connection Settings</span>
+            <span id="connection-mode-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sand-warm text-navy/80 font-medium">
+              Demo Mode
+            </span>
+          </div>
+          <svg id="settings-chevron" class="w-4 h-4 text-navy/60 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="webhook-settings-panel" class="hidden px-5 pb-5 pt-2 border-t border-sand-border bg-sand/30 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div class="md:col-span-2">
+              <label for="webhook-url-input" class="block text-xs font-medium text-navy/80 mb-1.5">
+                Live n8n Workflow A Webhook URL
+              </label>
+              <input
+                id="webhook-url-input"
+                type="url"
+                placeholder="https://breezyhedgehogs.aica-n8n.dev/webhook/5e9d6b12-af6e-4c02-8d76-3e6f1aa8a754"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-sand-border text-sm text-navy focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass"
+              />
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-3 py-2">
+              <label for="demo-mode-toggle" class="text-xs font-medium text-navy cursor-pointer select-none">
+                Demo / Preview Mode
+              </label>
+              <button
+                id="demo-mode-toggle"
+                type="button"
+                role="switch"
+                aria-checked="true"
+                class="relative inline-flex h-6 w-11 items-center rounded-full bg-brass transition-colors focus:outline-none focus:ring-2 focus:ring-brass/40"
+              >
+                <span id="demo-mode-knob" class="inline-block h-4 w-4 transform translate-x-6 rounded-full bg-white transition-transform"></span>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-navy/65">
+            <span>Note: Ensure your Workflow A trigger is a Webhook node (POST) or accepts JSON payloads with CORS allowed.</span>
+            <button id="save-webhook-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-navy text-white font-medium hover:bg-navy-light transition-colors">
+              Save Connection
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Feedback Banner (Replaces alert()) -->
+      <div id="status-banner" class="hidden mb-6 p-4 rounded-xl border text-sm flex items-start gap-3"></div>
+
+      <!-- Main Enquiry Form Card -->
+      <div id="form-card" class="bg-white rounded-2xl border border-sand-border shadow-md p-6 sm:p-10">
+        <form id="harbourline-enquiry-form" class="space-y-6" novalidate>
+          <!-- Row 1: Name & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="field-name" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Name <span class="text-brass">*</span>
+              </label>
+              <input
+                id="field-name"
+                name="Name"
+                type="text"
+                required
+                placeholder="Your full name"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              />
+            </div>
+            <div>
+              <label for="field-email" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Email <span class="text-brass">*</span>
+              </label>
+              <input
+                id="field-email"
+                name="Email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Row 2: Phone & Enquiry Type -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="field-phone" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Phone
+              </label>
+              <input
+                id="field-phone"
+                name="Phone"
+                type="tel"
+                placeholder="Optional, helps us reach you faster"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              />
+            </div>
+            <div>
+              <label for="field-enquiry-type" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Enquiry type <span class="text-brass">*</span>
+              </label>
+              <select
+                id="field-enquiry-type"
+                name="Enquiry type"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              >
+                <option value="" disabled selected>Select one</option>
+                <option value="Buy">Buy</option>
+                <option value="Rent">Rent</option>
+                <option value="Sell">Sell</option>
+              </select>
+              <div id="specialist-desk-hint" class="hidden mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand-warm border border-sand-border text-[11px] font-medium text-navy/80">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+                <span id="specialist-desk-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Listing & Area -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="field-listing" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Listing
+              </label>
+              <input
+                id="field-listing"
+                name="Listing"
+                type="text"
+                placeholder="Address or listing number, if you have one"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              />
+            </div>
+            <div>
+              <label for="field-area" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Area
+              </label>
+              <input
+                id="field-area"
+                name="Area"
+                type="text"
+                placeholder="Where are you looking?"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Row 4: Budget, Timeline, Financing -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <label for="field-budget" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Budget
+              </label>
+              <input
+                id="field-budget"
+                name="Budget"
+                type="text"
+                placeholder="Approximate, per month if renting"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              />
+            </div>
+            <div>
+              <label for="field-timeline" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Timeline
+              </label>
+              <select
+                id="field-timeline"
+                name="Timeline"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              >
+                <option value="" disabled selected>Select one</option>
+                <option value="Within 30 days">Within 30 days</option>
+                <option value="1 to 3 months">1 to 3 months</option>
+                <option value="Just browsing">Just browsing</option>
+              </select>
+            </div>
+            <div>
+              <label for="field-financing" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Financing
+              </label>
+              <select
+                id="field-financing"
+                name="Financing"
+                class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all"
+              >
+                <option value="Cash">Cash</option>
+                <option value="Pre-approved">Pre-approved</option>
+                <option value="Not yet">Not yet</option>
+                <option value="Unsure" selected>Unsure</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 5: Message -->
+          <div>
+            <label for="field-message" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+              Message
+            </label>
+            <textarea
+              id="field-message"
+              name="Message"
+              rows="4"
+              placeholder="Anything else we should know?"
+              class="w-full px-4 py-3 rounded-xl bg-sand/40 border border-sand-border text-sm text-navy placeholder:text-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition-all resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs text-navy/60">
+              Your brief is routed directly to an assigned Harbourline advisor for personal review.
+            </p>
+            <button
+              id="submit-btn"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-navy text-white text-sm font-medium hover:bg-navy-light transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <span id="submit-btn-text">Send Enquiry</span>
+              <svg id="submit-btn-icon" class="w-4 h-4 text-brass-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Refined Confirmation Card (Shown After Successful Submit) -->
+      <div id="confirmation-card" class="hidden bg-white rounded-2xl border border-sand-border shadow-md p-6 sm:p-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-sand-border">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <span id="confirmation-mode-label" class="text-[11px] uppercase tracking-widest text-brass font-semibold">Enquiry Received</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy">Thank you, <span id="confirm-name"></span></h3>
+            </div>
+          </div>
+          <button
+            id="new-enquiry-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-sand-border text-xs font-semibold uppercase tracking-wider text-navy hover:bg-sand-warm transition-colors self-start sm:self-auto"
+          >
+            Submit Another Enquiry
+          </button>
+        </div>
+
+        <p class="mt-5 text-sm sm:text-base text-navy/80 leading-relaxed">
+          Your enquiry has been logged with our advisory desk. <strong id="confirm-agent-inline" class="text-navy font-semibold"></strong> will review your requirements and reply personally with tailored options and viewing times shortly.
+        </p>
+
+        <!-- Submitted Summary Grid -->
+        <div id="confirmation-summary" class="mt-6 p-5 rounded-xl bg-sand/70 border border-sand-border grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <!-- Populated dynamically on submission -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Agents & Footer -->
+  <footer id="agents" class="bg-navy text-white pt-16 pb-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 border-b border-white/15 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-brass-light font-semibold">Our Advisory Team</span>
+          <h2 class="font-serif text-3xl font-semibold text-white mt-2">Dedicated Harbourline Specialists</h2>
+        </div>
+        <p class="text-sm text-white/70 max-w-md leading-relaxed">
+          Every enquiry is personally assigned in rotation to one of our five senior advisors so no message ever goes unanswered.
+        </p>
+      </div>
+
+      <!-- 5 Agents Grid (Matching n8n AI Agent Specialist Roster) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 py-10">
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">M</div>
+          <h3 class="font-serif text-xl font-medium text-white">Marcus</h3>
+          <p class="text-xs text-white/60 mt-0.5">Family Homes Specialist</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">S</div>
+          <h3 class="font-serif text-xl font-medium text-white">Sofia</h3>
+          <p class="text-xs text-white/60 mt-0.5">First Time Buyers and Rentals</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">D</div>
+          <h3 class="font-serif text-xl font-medium text-white">Daniel</h3>
+          <p class="text-xs text-white/60 mt-0.5">Investment and Seller Specialist</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">J</div>
+          <h3 class="font-serif text-xl font-medium text-white">James</h3>
+          <p class="text-xs text-white/60 mt-0.5">Luxury and Condos</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">MC</div>
+          <h3 class="font-serif text-xl font-medium text-white">Michael Chen</h3>
+          <p class="text-xs text-white/60 mt-0.5">Commercial Specialist</p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <div class="flex items-center gap-2">
+          <span class="font-serif text-base text-white font-semibold">Harbourline Realty</span>
+          <span>&bull;</span>
+          <span>Coastal &amp; Urban Residential Advisory</span>
+        </div>
+        <p>&copy; <span id="current-year"></span> Harbourline Realty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    (function () {
+      // 1. Harbourline Realty Listings Inventory (L001 - L012)
+      const FEATURED_LISTINGS = [
+        {
+          id: 'L001',
+          title: '14 Elm Street, Old Town',
+          suburb: 'Old Town',
+          propertyType: 'House',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$725,000',
+          beds: 3,
+          baths: 2,
+          url: 'https://harbourline.example/l/L001',
+          description: 'Renovated 1920s townhouse, walkable to cafes and the ferry.',
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L002',
+          title: '88 Quay Street #402, Harbour District',
+          suburb: 'Harbour District',
+          propertyType: 'Condo',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$519,000',
+          beds: 2,
+          baths: 2,
+          url: 'https://harbourline.example/l/L002',
+          description: 'Corner 2-bed with harbour views and underground parking.',
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L003',
+          title: '7 Marlow Court, Northshore',
+          suburb: 'Northshore',
+          propertyType: 'House',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$889,000',
+          beds: 4,
+          baths: 3,
+          url: 'https://harbourline.example/l/L003',
+          description: 'Family home on a quiet cul-de-sac, near schools and trails.',
+          image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L004',
+          title: '215 Tern Road, Eastside',
+          suburb: 'Eastside',
+          propertyType: 'House',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$615,000',
+          beds: 3,
+          baths: 2,
+          url: 'https://harbourline.example/l/L004',
+          description: 'Bright 3-bed with a fenced yard and new kitchen.',
+          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L005',
+          title: '31 Fairmont Lane, Hillcrest',
+          suburb: 'Hillcrest',
+          propertyType: 'Townhouse',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$449,000',
+          beds: 2,
+          baths: 1,
+          url: 'https://harbourline.example/l/L005',
+          description: 'Starter townhouse near the park and transit.',
+          image: 'https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L006',
+          title: '560 Westgate Boulevard #12',
+          suburb: 'Westgate',
+          propertyType: 'Condo',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$329,000',
+          beds: 1,
+          baths: 1,
+          url: 'https://harbourline.example/l/L006',
+          description: 'Low-maintenance 1-bed, ideal first purchase or rental investment.',
+          image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L007',
+          title: '9 Cormorant Way, Northshore',
+          suburb: 'Northshore',
+          propertyType: 'House',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$1,150,000',
+          beds: 5,
+          baths: 4,
+          url: 'https://harbourline.example/l/L007',
+          description: 'Waterfront executive home with dock access.',
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L008',
+          title: '102 Dockside Row #2201, Harbour District',
+          suburb: 'Harbour District',
+          propertyType: 'Condo',
+          enquiryType: 'Buy',
+          status: 'Pending',
+          priceLabel: '$780,000',
+          beds: 2,
+          baths: 2,
+          url: 'https://harbourline.example/l/L008',
+          description: 'Penthouse-level 2-bed, sale pending.',
+          image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L009',
+          title: '48 Gull Street, Eastside',
+          suburb: 'Eastside',
+          propertyType: 'House',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$575,000',
+          beds: 3,
+          baths: 1,
+          url: 'https://harbourline.example/l/L009',
+          description: 'Character bungalow on a large lot, good renovation potential.',
+          image: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L010',
+          title: '22 Chandler Mews, Old Town',
+          suburb: 'Old Town',
+          propertyType: 'Condo',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$395,000',
+          beds: 1,
+          baths: 1,
+          url: 'https://harbourline.example/l/L010',
+          description: 'Heritage conversion loft with exposed brick.',
+          image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L011',
+          title: '77 Ridgeview Drive, Hillcrest',
+          suburb: 'Hillcrest',
+          propertyType: 'House',
+          enquiryType: 'Buy',
+          status: 'Available',
+          priceLabel: '$695,000',
+          beds: 4,
+          baths: 2,
+          url: 'https://harbourline.example/l/L011',
+          description: 'Split-level family home with mountain-side views.',
+          image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'L012',
+          title: '3 Anchor Lane, Westgate',
+          suburb: 'Westgate',
+          propertyType: 'Rental',
+          enquiryType: 'Rent',
+          status: 'Available',
+          priceLabel: '$2,400 / mo',
+          beds: 2,
+          baths: 1,
+          url: 'https://harbourline.example/l/L012',
+          description: '2-bed rental, $2,400 per month, pets considered.',
+          image: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80'
+        }
+      ];
+
+      let activeTypeFilter = 'All';
+      let activeAreaFilter = 'All';
+
+      // 2. Specialist Pools & Round-Robin Rotation Config
+      const pools = {
+        'Buy':  [
+          { name: 'Marcus', email: 'adenike9495@gmail.com' },
+          { name: 'James', email: 'adenike9495@gmail.com' },
+          { name: 'Sofia', email: 'adenike9495@gmail.com' }
+        ],
+        'Rent': [
+          { name: 'Sofia', email: 'adenike9495@gmail.com' }
+        ],
+        'Sell': [
+          { name: 'Daniel', email: 'adenike9495@gmail.com' },
+          { name: 'Michael Chen', email: 'adenike9495@gmail.com' }
+        ]
+      };
+
+      const DESK_LABELS = {
+        'Buy': 'Assigned Desk: Residential & Condo Acquisitions (Marcus, James & Sofia)',
+        'Rent': 'Assigned Desk: First-Time Buyers & Leasing (Sofia)',
+        'Sell': 'Assigned Desk: Vendor, Investment & Commercial Advisory (Daniel & Michael Chen)'
+      };
+
+      function getNextAgentForPool(enquiryType) {
+        const pool = pools[enquiryType] || pools['Buy'];
+        const storageKey = `harbourline_rr_index_${enquiryType}`;
+        const currentIndex = parseInt(localStorage.getItem(storageKey) || '0', 10) || 0;
+        const safeIndex = currentIndex % pool.length;
+        const assigned = pool[safeIndex];
+        localStorage.setItem(storageKey, String((safeIndex + 1) % pool.length));
+        return assigned;
+      }
+
+      // 3. LocalStorage Keys & Default State (Production Webhook)
+      const STORAGE_URL_KEY = 'harbourline_webhook_url_v2';
+      const STORAGE_DEMO_KEY = 'harbourline_n8n_demo_mode';
+      const DEFAULT_WEBHOOK_URL = 'https://breezyhedgehogs.aica-n8n.dev/webhook/5e9d6b12-af6e-4c02-8d76-3e6f1aa8a754';
+
+      let webhookUrl = localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_WEBHOOK_URL;
+      let isDemoMode = localStorage.getItem(STORAGE_DEMO_KEY) !== null
+        ? localStorage.getItem(STORAGE_DEMO_KEY) === 'true'
+        : false;
+
+      // 4. DOM Elements
+      const listingsGrid = document.getElementById('listings-grid');
+      const filterAreaSelect = document.getElementById('filter-area-select');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      const toggleSettingsBtn = document.getElementById('toggle-webhook-settings');
+      const settingsPanel = document.getElementById('webhook-settings-panel');
+      const settingsChevron = document.getElementById('settings-chevron');
+      const webhookUrlInput = document.getElementById('webhook-url-input');
+      const demoModeToggle = document.getElementById('demo-mode-toggle');
+      const demoModeKnob = document.getElementById('demo-mode-knob');
+      const saveWebhookBtn = document.getElementById('save-webhook-btn');
+      const statusDot = document.getElementById('connection-status-dot');
+      const modeBadge = document.getElementById('connection-mode-badge');
+
+      const enquiryForm = document.getElementById('harbourline-enquiry-form');
+      const formCard = document.getElementById('form-card');
+      const confirmationCard = document.getElementById('confirmation-card');
+      const confirmationSummary = document.getElementById('confirmation-summary');
+      const confirmationModeLabel = document.getElementById('confirmation-mode-label');
+      const confirmNameEl = document.getElementById('confirm-name');
+      const confirmAgentInlineEl = document.getElementById('confirm-agent-inline');
+      const newEnquiryBtn = document.getElementById('new-enquiry-btn');
+      const statusBanner = document.getElementById('status-banner');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+
+      // Form Fields (Exact Workflow A Keys)
+      const fieldName = document.getElementById('field-name');
+      const fieldEmail = document.getElementById('field-email');
+      const fieldPhone = document.getElementById('field-phone');
+      const fieldEnquiryType = document.getElementById('field-enquiry-type');
+      const specialistDeskHint = document.getElementById('specialist-desk-hint');
+      const specialistDeskText = document.getElementById('specialist-desk-text');
+      const fieldListing = document.getElementById('field-listing');
+      const fieldArea = document.getElementById('field-area');
+      const fieldBudget = document.getElementById('field-budget');
+      const fieldTimeline = document.getElementById('field-timeline');
+      const fieldFinancing = document.getElementById('field-financing');
+      const fieldMessage = document.getElementById('field-message');
+
+      function updateSpecialistDeskHint() {
+        const selectedType = fieldEnquiryType.value;
+        if (selectedType && DESK_LABELS[selectedType]) {
+          specialistDeskText.textContent = DESK_LABELS[selectedType];
+          specialistDeskHint.classList.remove('hidden');
+        } else {
+          specialistDeskHint.classList.add('hidden');
+          specialistDeskText.textContent = '';
+        }
+      }
+
+      // 5. Render Featured Listings
+      function renderListings() {
+        const filtered = FEATURED_LISTINGS.filter((item) => {
+          const matchesType = activeTypeFilter === 'All' || item.propertyType === activeTypeFilter;
+          const matchesArea = activeAreaFilter === 'All' || item.suburb === activeAreaFilter;
+          return matchesType && matchesArea;
+        });
+
+        if (!filtered.length) {
+          listingsGrid.innerHTML = `
+            <div class="col-span-full p-10 rounded-2xl bg-white border border-sand-border text-center">
+              <p class="font-serif text-xl text-navy">No listings match this filter combination.</p>
+              <p class="text-xs text-navy/65 mt-1">Try resetting the property type or area filter above.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listingsGrid.innerHTML = filtered.map((item) => {
+          const typeBadgeClasses = item.propertyType === 'Rental'
+            ? 'bg-brass text-white'
+            : 'bg-navy text-white';
+          const statusBadgeClasses = item.status === 'Pending'
+            ? 'bg-amber-100 text-amber-900 border border-amber-300'
+            : 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+          const buttonLabel = item.status === 'Pending'
+            ? 'Enquire / Register Backup Interest'
+            : 'Enquire About This Property';
+
+          return `
+            <article class="group bg-white rounded-2xl border border-sand-border overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+              <div class="relative h-56 overflow-hidden bg-navy/10">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/900x560/0F233C/B88A44?text=${encodeURIComponent(item.id + ' - ' + item.suburb)}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider ${typeBadgeClasses} shadow-sm">
+                      ${item.propertyType}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-navy shadow-sm">
+                      ${item.id}
+                    </span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${statusBadgeClasses} shadow-sm">
+                    ${item.status}
+                  </span>
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-brass">${item.suburb}</span>
+                    <span class="text-base font-semibold text-navy">${item.priceLabel}</span>
+                  </div>
+                  <h3 class="font-serif text-xl font-semibold text-navy mt-1.5 leading-snug">${item.title}</h3>
+                  <p class="text-xs font-medium text-navy/65 mt-1.5">
+                    ${item.beds} Bed &middot; ${item.baths} Bath &middot; ${item.propertyType}
+                  </p>
+                  <p class="text-sm text-navy/75 mt-3 leading-relaxed">${item.description}</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-sand-border">
+                  <button
+                    type="button"
+                    data-listing-id="${item.id}"
+                    class="enquire-listing-btn w-full py-2.5 px-4 rounded-xl bg-sand hover:bg-navy text-navy hover:text-white border border-sand-border hover:border-navy text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                  >
+                    <span>${buttonLabel}</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach click listeners to "Enquire About This Property" buttons
+        document.querySelectorAll('.enquire-listing-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const listingId = btn.getAttribute('data-listing-id');
+            const selected = FEATURED_LISTINGS.find((l) => l.id === listingId);
+            if (!selected) return;
+
+            // Ensure form card is visible if user already submitted earlier
+            confirmationCard.classList.add('hidden');
+            formCard.classList.remove('hidden');
+            hideBanner();
+
+            // Pre-fill Listing, Area, and Enquiry type
+            fieldListing.value = `${selected.id} - ${selected.title}`;
+            fieldArea.value = selected.suburb;
+            fieldEnquiryType.value = selected.enquiryType;
+            updateSpecialistDeskHint();
+
+            // Smooth scroll to form and focus Name
+            const target = document.getElementById('enquiry-section');
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => {
+              fieldName.focus({ preventScroll: true });
+            }, 550);
+          });
+        });
+      }
+
+      // Filter Event Listeners
+      document.querySelectorAll('.filter-type-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTypeFilter = btn.getAttribute('data-filter-type');
+          document.querySelectorAll('.filter-type-btn').forEach((b) => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? 'filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition-colors'
+              : 'filter-type-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-navy hover:bg-sand-warm transition-colors';
+          });
+          renderListings();
+        });
+      });
+
+      filterAreaSelect.addEventListener('change', () => {
+        activeAreaFilter = filterAreaSelect.value;
+        renderListings();
+      });
+
+      // 5. Connection Settings & Demo Mode UI Sync
+      function syncConnectionUI() {
+        webhookUrlInput.value = webhookUrl;
+        demoModeToggle.setAttribute('aria-checked', String(isDemoMode));
+
+        if (isDemoMode) {
+          demoModeToggle.classList.remove('bg-navy/25');
+          demoModeToggle.classList.add('bg-brass');
+          demoModeKnob.classList.add('translate-x-6');
+          demoModeKnob.classList.remove('translate-x-1');
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-brass';
+          modeBadge.textContent = 'Demo / Preview Mode';
+          modeBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-brass/15 text-brass-dark font-medium';
+        } else {
+          demoModeToggle.classList.remove('bg-brass');
+          demoModeToggle.classList.add('bg-navy/25');
+          demoModeKnob.classList.remove('translate-x-6');
+          demoModeKnob.classList.add('translate-x-1');
+
+          const activeUrl = webhookUrl.trim();
+          if (activeUrl) {
+            statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+            modeBadge.textContent = 'Live n8n Webhook';
+            modeBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium';
+          } else {
+            statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+            modeBadge.textContent = 'Webhook URL Needed';
+            modeBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium';
+          }
+        }
+      }
+
+      // 6. Inline Banner Helper (No alert())
+      function showBanner(type, message) {
+        statusBanner.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-800', 'bg-amber-50', 'border-amber-200', 'text-amber-900', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        if (type === 'error') {
+          statusBanner.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+        } else if (type === 'warning') {
+          statusBanner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        } else {
+          statusBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        }
+        statusBanner.innerHTML = `<span class="leading-relaxed">${message}</span>`;
+      }
+
+      function hideBanner() {
+        statusBanner.classList.add('hidden');
+      }
+
+      // 7. Escape HTML for Safe Rendering in Confirmation Card
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 9. Render Confirmation Card
+      function showConfirmation(payload, modeText) {
+        confirmNameEl.textContent = payload['Name'];
+        confirmAgentInlineEl.textContent = `${payload['Agent']} (Harbourline Specialist)`;
+        confirmationModeLabel.textContent = `${modeText} · Assigned to ${payload['Agent']}`;
+
+        const summaryRows = [
+          { label: 'Assigned Specialist', value: payload['Agent'] },
+          { label: 'Enquiry type', value: payload['Enquiry type'] || 'Not selected' },
+          { label: 'Email', value: payload['Email'] },
+          { label: 'Phone', value: payload['Phone'] || 'Not provided' },
+          { label: 'Listing', value: payload['Listing'] || 'General / Off-market brief' },
+          { label: 'Area', value: payload['Area'] || 'Not specified' },
+          { label: 'Budget', value: payload['Budget'] || 'Not specified' },
+          { label: 'Timeline', value: payload['Timeline'] || 'Not selected' },
+          { label: 'Financing', value: payload['Financing'] }
+        ];
+
+        let html = summaryRows.map((row) => `
+          <div class="${row.label === 'Assigned Specialist' ? 'sm:col-span-2 p-3.5 rounded-lg bg-white border border-brass/30 flex items-center justify-between' : ''}">
+            <span class="block text-[11px] uppercase tracking-wider text-navy/55 font-semibold">${escapeHtml(row.label)}</span>
+            <span class="${row.label === 'Assigned Specialist' ? 'text-base font-serif font-semibold text-navy' : 'text-navy font-medium mt-0.5 block'}">${escapeHtml(row.value)}</span>
+          </div>
+        `).join('');
+
+        if (payload['Message']) {
+          html += `
+            <div class="sm:col-span-2 pt-2 border-t border-sand-border">
+              <span class="block text-[11px] uppercase tracking-wider text-navy/55 font-semibold">Message</span>
+              <p class="text-navy/85 mt-1 whitespace-pre-wrap">${escapeHtml(payload['Message'])}</p>
+            </div>
+          `;
+        }
+
+        confirmationSummary.innerHTML = html;
+        formCard.classList.add('hidden');
+        confirmationCard.classList.remove('hidden');
+        confirmationCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      // 10. Event Listeners
+      fieldEnquiryType.addEventListener('change', updateSpecialistDeskHint);
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      toggleSettingsBtn.addEventListener('click', () => {
+        const isHidden = settingsPanel.classList.toggle('hidden');
+        settingsChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      demoModeToggle.addEventListener('click', () => {
+        isDemoMode = !isDemoMode;
+        localStorage.setItem(STORAGE_DEMO_KEY, String(isDemoMode));
+        syncConnectionUI();
+      });
+
+      saveWebhookBtn.addEventListener('click', () => {
+        webhookUrl = webhookUrlInput.value.trim();
+        localStorage.setItem(STORAGE_URL_KEY, webhookUrl);
+        if (webhookUrl && isDemoMode) {
+          isDemoMode = false;
+          localStorage.setItem(STORAGE_DEMO_KEY, 'false');
+        }
+        syncConnectionUI();
+        showBanner('success', isDemoMode
+          ? 'Settings saved. Demo / Preview Mode is currently active.'
+          : `Connected to live n8n webhook: <code class="font-mono text-xs">${escapeHtml(webhookUrl || DEFAULT_WEBHOOK_URL)}</code>`
+        );
+      });
+
+      // Form Submission Handler
+      enquiryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideBanner();
+
+        const selectedEnquiryType = fieldEnquiryType.value;
+
+        // Client-side validation for required fields
+        if (!fieldName.value.trim()) {
+          showBanner('error', 'Please enter your name so our advisor knows how to address you.');
+          fieldName.focus();
+          return;
+        }
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldEmail.value.trim());
+        if (!fieldEmail.value.trim() || !emailValid) {
+          showBanner('error', 'Please provide a valid email address so your assigned agent can reply.');
+          fieldEmail.focus();
+          return;
+        }
+        if (!selectedEnquiryType || !pools[selectedEnquiryType]) {
+          showBanner('error', 'Please select an enquiry type (Buy, Rent, or Sell) so we can route you to the right specialist.');
+          fieldEnquiryType.focus();
+          return;
+        }
+
+        // Assign agent via per-pool round-robin rotation
+        const assignedAgent = getNextAgentForPool(selectedEnquiryType);
+
+        // Exact Workflow A JSON Schema + Assigned Agent
+        const payload = {
+          'Name': fieldName.value.trim(),
+          'Email': fieldEmail.value.trim(),
+          'Phone': fieldPhone.value.trim(),
+          'Enquiry type': selectedEnquiryType,
+          'Listing': fieldListing.value.trim(),
+          'Area': fieldArea.value.trim(),
+          'Budget': fieldBudget.value.trim(),
+          'Timeline': fieldTimeline.value,
+          'Financing': fieldFinancing.value,
+          'Message': fieldMessage.value.trim(),
+          'Agent': assignedAgent.name,
+          'agent_email': assignedAgent.email
+        };
+
+        // Loading state
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'Submitting Enquiry...';
+
+        try {
+          if (isDemoMode) {
+            // Simulate realistic network latency in Demo / Preview Mode
+            await new Promise((resolve) => setTimeout(resolve, 650));
+            showConfirmation(payload, 'Preview Mode · Payload Verified');
+          } else {
+            const targetUrl = webhookUrl.trim() || DEFAULT_WEBHOOK_URL;
+            const response = await fetch(targetUrl, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+              throw new Error(`Webhook returned HTTP ${response.status}`);
+            }
+
+            showConfirmation(payload, 'Sent to Harbourline Advisory Desk');
+          }
+        } catch (err) {
+          // Graceful CORS / Network error handling with clear guidance
+          showBanner(
+            'error',
+            `Could not reach the n8n webhook (${escapeHtml(err.message)}). Verify that your Workflow A Webhook URL is active, accepts POST JSON requests, and allows CORS—or switch on <strong>Demo / Preview Mode</strong> in the connection bar above to test the portal UI.`
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtnText.textContent = 'Send Enquiry';
+        }
+      });
+
+      newEnquiryBtn.addEventListener('click', () => {
+        enquiryForm.reset();
+        updateSpecialistDeskHint();
+        confirmationCard.classList.add('hidden');
+        formCard.classList.remove('hidden');
+        hideBanner();
+        fieldName.focus();
+      });
+
+      // Initialize App
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderListings();
+      syncConnectionUI();
+      updateSpecialistDeskHint();
+    })();
+  </script>
+</body>
+</html>
