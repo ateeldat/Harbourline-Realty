@@ -481,28 +481,28 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 py-10">
         <div class="p-4 rounded-xl bg-white/5 border border-white/10">
           <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">M</div>
-          <h3 class="font-serif text-xl font-medium text-white">Marcus</h3>
-          <p class="text-xs text-white/60 mt-0.5">Family Homes Specialist</p>
+          <h3 class="font-serif text-xl font-medium text-white">Marcus Webb</h3>
+          <p class="text-xs text-white/60 mt-0.5">A02 &bull; Family Homes (Northshore &amp; Eastside)</p>
         </div>
         <div class="p-4 rounded-xl bg-white/5 border border-white/10">
           <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">S</div>
-          <h3 class="font-serif text-xl font-medium text-white">Sofia</h3>
-          <p class="text-xs text-white/60 mt-0.5">First Time Buyers and Rentals</p>
+          <h3 class="font-serif text-xl font-medium text-white">Sofia Alvarez</h3>
+          <p class="text-xs text-white/60 mt-0.5">A03 &bull; First-Time Buyers &amp; Rentals (Westgate &amp; Hillcrest)</p>
         </div>
         <div class="p-4 rounded-xl bg-white/5 border border-white/10">
           <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">D</div>
-          <h3 class="font-serif text-xl font-medium text-white">Daniel</h3>
-          <p class="text-xs text-white/60 mt-0.5">Investment and Seller Specialist</p>
+          <h3 class="font-serif text-xl font-medium text-white">Daniel Okafor</h3>
+          <p class="text-xs text-white/60 mt-0.5">A04 &bull; Investment &amp; Sellers (Eastside, Old Town, Westgate)</p>
         </div>
         <div class="p-4 rounded-xl bg-white/5 border border-white/10">
           <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">J</div>
-          <h3 class="font-serif text-xl font-medium text-white">James</h3>
-          <p class="text-xs text-white/60 mt-0.5">Luxury and Condos</p>
+          <h3 class="font-serif text-xl font-medium text-white">James Dean</h3>
+          <p class="text-xs text-white/60 mt-0.5">A01 &bull; Luxury &amp; Condos (Harbour District &amp; Old Town)</p>
         </div>
         <div class="p-4 rounded-xl bg-white/5 border border-white/10">
           <div class="w-9 h-9 rounded-lg bg-brass/20 text-brass-light font-serif text-lg font-semibold flex items-center justify-center mb-3">MC</div>
           <h3 class="font-serif text-xl font-medium text-white">Michael Chen</h3>
-          <p class="text-xs text-white/60 mt-0.5">Commercial Specialist</p>
+          <p class="text-xs text-white/60 mt-0.5">A05 &bull; Commercial Sales &amp; Leasing</p>
         </div>
       </div>
 
@@ -696,36 +696,87 @@
       let activeTypeFilter = 'All';
       let activeAreaFilter = 'All';
 
-      // 2. Specialist Pools & Round-Robin Rotation Config
-      const pools = {
-        'Buy':  [
-          { name: 'Marcus', email: 'adenike9495@gmail.com' },
-          { name: 'James', email: 'adenike9495@gmail.com' },
-          { name: 'Sofia', email: 'adenike9495@gmail.com' }
-        ],
-        'Rent': [
-          { name: 'Sofia', email: 'adenike9495@gmail.com' }
-        ],
-        'Sell': [
-          { name: 'Daniel', email: 'adenike9495@gmail.com' },
-          { name: 'Michael Chen', email: 'adenike9495@gmail.com' }
-        ]
+      // 2. Specialist Roster & Orchestrator Routing Logic (Synced with Harbourline Realty_2.json)
+      const SPECIALISTS = {
+        A01: {
+          id: 'A01',
+          name: 'James Dean',
+          shortName: 'James',
+          role: 'Luxury & Condos Specialist',
+          areas: ['Harbour District', 'Old Town'],
+          email: 'adenike9495@gmail.com'
+        },
+        A02: {
+          id: 'A02',
+          name: 'Marcus Webb',
+          shortName: 'Marcus',
+          role: 'Family Homes Specialist',
+          areas: ['Northshore', 'Eastside'],
+          email: 'adenike9495@gmail.com'
+        },
+        A03: {
+          id: 'A03',
+          name: 'Sofia Alvarez',
+          shortName: 'Sofia',
+          role: 'First-Time Buyers & Rentals Specialist',
+          areas: ['Westgate', 'Hillcrest'],
+          email: 'adenike9495@gmail.com'
+        },
+        A04: {
+          id: 'A04',
+          name: 'Daniel Okafor',
+          shortName: 'Daniel',
+          role: 'Investment & Seller Specialist',
+          areas: ['Eastside', 'Old Town', 'Westgate'],
+          email: 'adenike9495@gmail.com'
+        },
+        A05: {
+          id: 'A05',
+          name: 'Michael Chen',
+          shortName: 'Michael Chen',
+          role: 'Commercial Property Specialist',
+          areas: ['Harbour District', 'Eastside', 'Westgate', 'Central Business District'],
+          email: 'adenike9495@gmail.com'
+        }
       };
 
-      const DESK_LABELS = {
-        'Buy': 'Assigned Desk: Residential & Condo Acquisitions (Marcus, James & Sofia)',
-        'Rent': 'Assigned Desk: First-Time Buyers & Leasing (Sofia)',
-        'Sell': 'Assigned Desk: Vendor, Investment & Commercial Advisory (Daniel & Michael Chen)'
-      };
+      function routeSpecialist(enquiryType, area, listing, message) {
+        const text = `${enquiryType || ''} ${area || ''} ${listing || ''} ${message || ''}`.toLowerCase();
+        const areaLower = (area || '').toLowerCase();
+        const typeLower = (enquiryType || '').toLowerCase();
 
-      function getNextAgentForPool(enquiryType) {
-        const pool = pools[enquiryType] || pools['Buy'];
-        const storageKey = `harbourline_rr_index_${enquiryType}`;
-        const currentIndex = parseInt(localStorage.getItem(storageKey) || '0', 10) || 0;
-        const safeIndex = currentIndex % pool.length;
-        const assigned = pool[safeIndex];
-        localStorage.setItem(storageKey, String((safeIndex + 1) % pool.length));
-        return assigned;
+        // 1. Commercial Property (Michael Chen - A05)
+        if (/\b(commercial|office|retail|industrial|warehouse|cbd|central business district|storefront)\b/i.test(text)) {
+          return SPECIALISTS.A05;
+        }
+
+        // 2. Sellers & Investors (Daniel Okafor - A04)
+        if (typeLower === 'sell' || /\b(sell|selling|valuation|apprais|invest|investor|investment|roi|portfolio|rental yield)\b/i.test(text)) {
+          return SPECIALISTS.A04;
+        }
+
+        // 3. Rentals & First-Time Buyers (Sofia Alvarez - A03)
+        if (typeLower === 'rent' || /\b(rent|rental|lease|first[- ]time|starter|tenant)\b/i.test(text)) {
+          return SPECIALISTS.A03;
+        }
+
+        // 4. Luxury & Condos (James Dean - A01)
+        if (/\b(luxury|condo|penthouse|loft|executive|waterfront)\b/i.test(text) || /harbour district|old town/.test(areaLower)) {
+          return SPECIALISTS.A01;
+        }
+
+        // 5. Family Homes (Marcus Webb - A02)
+        if (/\b(family|house|bungalow|townhouse|school|yard|beds|bedroom)\b/i.test(text) || /northshore|eastside/.test(areaLower)) {
+          return SPECIALISTS.A02;
+        }
+
+        // 6. Area-only fallback matching workflow territories
+        if (/westgate|hillcrest/.test(areaLower)) {
+          return SPECIALISTS.A03;
+        }
+
+        // Default residential specialist fallback
+        return SPECIALISTS.A02;
       }
 
       // 3. LocalStorage Keys & Default State (Production Webhook)
@@ -782,8 +833,13 @@
 
       function updateSpecialistDeskHint() {
         const selectedType = fieldEnquiryType.value;
-        if (selectedType && DESK_LABELS[selectedType]) {
-          specialistDeskText.textContent = DESK_LABELS[selectedType];
+        const areaVal = fieldArea.value.trim();
+        const listingVal = fieldListing.value.trim();
+        const messageVal = fieldMessage.value.trim();
+
+        if (selectedType || areaVal || listingVal || messageVal) {
+          const matched = routeSpecialist(selectedType, areaVal, listingVal, messageVal);
+          specialistDeskText.textContent = `Suggested Specialist: ${matched.name} (${matched.id}) · ${matched.role}`;
           specialistDeskHint.classList.remove('hidden');
         } else {
           specialistDeskHint.classList.add('hidden');
@@ -878,16 +934,16 @@
             const listingId = btn.getAttribute('data-listing-id');
             const selected = FEATURED_LISTINGS.find((l) => l.id === listingId);
             if (!selected) return;
-
-            // Ensure form card is visible if user already submitted earlier
-            confirmationCard.classList.add('hidden');
-            formCard.classList.remove('hidden');
-            hideBanner();
-
-            // Pre-fill Listing, Area, and Enquiry type
+            // Pre-fill Listing, Area, Enquiry type, Budget, and starter Message
             fieldListing.value = `${selected.id} - ${selected.title}`;
             fieldArea.value = selected.suburb;
             fieldEnquiryType.value = selected.enquiryType;
+            fieldBudget.value = selected.priceLabel;
+            if (!fieldMessage.value.trim()) {
+              fieldMessage.value = selected.status === 'Pending'
+                ? `Hi, I'm interested in ${selected.id} (${selected.title}) and would like to register backup interest if it becomes available.`
+                : `Hi, I'm interested in ${selected.id} (${selected.title}) listed at ${selected.priceLabel}. Could you share more details and upcoming viewing times?`;
+            }
             updateSpecialistDeskHint();
 
             // Smooth scroll to form and focus Name
@@ -1018,6 +1074,9 @@
       }
       // 10. Event Listeners
       fieldEnquiryType.addEventListener('change', updateSpecialistDeskHint);
+      fieldArea.addEventListener('input', updateSpecialistDeskHint);
+      fieldListing.addEventListener('input', updateSpecialistDeskHint);
+      fieldMessage.addEventListener('input', updateSpecialistDeskHint);
 
       mobileMenuBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('hidden');
@@ -1062,21 +1121,21 @@
           return;
         }
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldEmail.value.trim());
-        if (!fieldEmail.value.trim() || !emailValid) {
-          showBanner('error', 'Please provide a valid email address so your assigned agent can reply.');
-          fieldEmail.focus();
-          return;
-        }
-        if (!selectedEnquiryType || !pools[selectedEnquiryType]) {
+        if (!selectedEnquiryType) {
           showBanner('error', 'Please select an enquiry type (Buy, Rent, or Sell) so we can route you to the right specialist.');
           fieldEnquiryType.focus();
           return;
         }
 
-        // Assign agent via per-pool round-robin rotation
-        const assignedAgent = getNextAgentForPool(selectedEnquiryType);
+        // Match specialist using the same routing rules as the n8n AI Agent Orchestrator
+        const assignedAgent = routeSpecialist(
+          selectedEnquiryType,
+          fieldArea.value.trim(),
+          fieldListing.value.trim(),
+          fieldMessage.value.trim()
+        );
 
-        // Exact Workflow A JSON Schema + Assigned Agent
+        // Exact Workflow A JSON Schema + Assigned Agent (maps to suggested_agent in Google Sheets)
         const payload = {
           'Name': fieldName.value.trim(),
           'Email': fieldEmail.value.trim(),
